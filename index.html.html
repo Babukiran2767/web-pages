@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YogaLife - Yoga Service Center</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f7fbff;
+color:#222;
+}
+
+/* Header */
+
+header{
+background:#071A52;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:white;
+}
+
+.logo span{
+color:#00BFFF;
+}
+
+nav a{
+text-decoration:none;
+margin-left:30px;
+color:white;
+font-weight:500;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00BFFF;
+}
+
+/* Hero */
+
+.hero{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:80px 8%;
+background:linear-gradient(to right,#071A52,#0B60B0);
+color:white;
+flex-wrap:wrap;
+}
+
+.hero-text{
+width:50%;
+}
+
+.hero-text h1{
+font-size:55px;
+margin-bottom:20px;
+}
+
+.hero-text p{
+font-size:18px;
+line-height:32px;
+margin-bottom:30px;
+}
+
+.hero-text button{
+padding:15px 35px;
+border:none;
+background:#00BFFF;
+color:white;
+font-size:18px;
+border-radius:30px;
+cursor:pointer;
+transition:.4s;
+}
+
+.hero-text button:hover{
+background:white;
+color:#071A52;
+}
+
+.hero img{
+width:450px;
+border-radius:20px;
+box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+
+/* About */
+
+.about{
+padding:80px 8%;
+text-align:center;
+}
+
+.about h2{
+font-size:40px;
+color:#071A52;
+margin-bottom:20px;
+}
+
+.about p{
+max-width:900px;
+margin:auto;
+line-height:30px;
+font-size:17px;
+}
+
+/* Yoga Cards */
+
+.section-title{
+text-align:center;
+font-size:40px;
+color:#071A52;
+margin-top:40px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+padding:60px 8%;
+}
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+}
+
+.card-content h3{
+color:#071A52;
+margin-bottom:10px;
+}
+
+.card-content p{
+line-height:28px;
+}
+
+/* Benefits */
+
+.benefits{
+background:#071A52;
+padding:70px 8%;
+color:white;
+}
+
+.benefits h2{
+text-align:center;
+font-size:40px;
+margin-bottom:50px;
+}
+
+.benefit-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+text-align:center;
+}
+
+.benefit{
+background:#0B60B0;
+padding:30px;
+border-radius:15px;
+}
+
+.benefit h3{
+margin:15px 0;
+}
+
+/* Pricing */
+
+.pricing{
+padding:80px 8%;
+}
+
+.price-box{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.plan{
+background:white;
+padding:35px;
+text-align:center;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+.plan h3{
+color:#071A52;
+}
+
+.price{
+font-size:45px;
+color:#00BFFF;
+margin:20px 0;
+font-weight:bold;
+}
+
+.plan button{
+padding:12px 30px;
+background:#071A52;
+color:white;
+border:none;
+border-radius:30px;
+cursor:pointer;
+}
+
+/* Trainer */
+
+.trainer{
+background:#eef6ff;
+padding:80px 8%;
+text-align:center;
+}
+
+.trainer img{
+width:250px;
+border-radius:50%;
+margin-bottom:20px;
+}
+
+/* Contact */
+
+.contact{
+padding:80px 8%;
+}
+
+.contact h2{
+text-align:center;
+font-size:40px;
+margin-bottom:40px;
+color:#071A52;
+}
+
+form{
+max-width:700px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+input,textarea{
+padding:15px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:16px;
+}
+
+textarea{
+height:150px;
+}
+
+form button{
+background:#071A52;
+color:white;
+padding:15px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+}
+
+/* Footer */
+
+footer{
+background:black;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:40px;
+}
+
+@media(max-width:900px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+}
+
+.hero-text{
+width:100%;
+margin-bottom:40px;
+}
+
+.hero img{
+width:100%;
+max-width:450px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">Yoga<span>Life</span></div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">About</a>
+<a href="#">Yoga</a>
+<a href="#">Pricing</a>
+<a href="#">Contact</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>Discover Peace Through Yoga</h1>
+
+<p>
+Improve your physical health, mental wellness, and inner peace with our professional yoga classes. Join thousands of happy members who transformed their lives through yoga.
+</p>
+
+<button>Join Today</button>
+
+</div>
+
+<img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900" alt="Yoga">
+
+</section>
+
+<section class="about">
+
+<h2>About Our Yoga Center</h2>
+
+<p>
+YogaLife is a professional yoga service center dedicated to improving health, flexibility, strength, and mental peace. Our experienced instructors provide beginner to advanced yoga sessions designed for every age group.
+</p>
+
+</section>
+
+<h2 class="section-title">Types of Yoga</h2>
+
+<section class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900">
+<div class="card-content">
+<h3>Hatha Yoga</h3>
+<p>Perfect for beginners. Improves flexibility, posture, breathing, and overall body balance.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=900">
+<div class="card-content">
+<h3>Vinyasa Yoga</h3>
+<p>A dynamic yoga style connecting breath with movement while increasing stamina and strength.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1510894347713-fc3ed6fdf539?w=900">
+<div class="card-content">
+<h3>Power Yoga</h3>
+<p>Build muscle strength, improve endurance, burn calories, and enhance overall fitness.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?w=900">
+<div class="card-content">
+<h3>Meditation Yoga</h3>
+<p>Reduce stress, improve concentration, emotional stability, and mental peace.</p>
+</div>
+</div>
+
+</section>
+
+<section class="benefits">
+
+<h2>Benefits of Yoga</h2>
+
+<div class="benefit-grid">
+
+<div class="benefit">
+<h3>🧘 Flexibility</h3>
+<p>Increase body flexibility and posture.</p>
+</div>
+
+<div class="benefit">
+<h3>❤️ Healthy Heart</h3>
+<p>Improve blood circulation and heart health.</p>
+</div>
+
+<div class="benefit">
+<h3>🧠 Mental Peace</h3>
+<p>Reduce stress, anxiety and depression.</p>
+</div>
+
+<div class="benefit">
+<h3>💪 Strong Body</h3>
+<p>Build strength and improve balance.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="pricing">
+
+<h2 class="section-title">Membership Plans</h2>
+
+<div class="price-box">
+
+<div class="plan">
+<h3>Basic</h3>
+<div class="price">₹999</div>
+<p>Monthly Classes</p>
+<p>Morning Batch</p>
+<p>Free Consultation</p><br>
+<button>Enroll</button>
+</div>
+
+<div class="plan">
+<h3>Premium</h3>
+<div class="price">₹1999</div>
+<p>Unlimited Classes</p>
+<p>Diet Guidance</p>
+<p>Personal Trainer</p><br>
+<button>Enroll</button>
+</div>
+
+<div class="plan">
+<h3>VIP</h3>
+<div class="price">₹3999</div>
+<p>Personal Coaching</p>
+<p>Online + Offline</p>
+<p>24/7 Support</p><br>
+<button>Enroll</button>
+</div>
+
+</div>
+
+</section>
+
+<section class="trainer">
+
+<h2 class="section-title">Our Expert Trainer</h2>
+
+<img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=900">
+
+<h3>Certified Yoga Instructor</h3>
+
+<p>10+ Years Experience | International Yoga Certification</p>
+
+</section>
+
+<section class="contact">
+
+<h2>Contact Us</h2>
+
+<form>
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Email Address">
+
+<input type="tel" placeholder="Phone Number">
+
+<textarea placeholder="Your Message"></textarea>
+
+<button>Send Message</button>
+
+</form>
+
+</section>
+
+<footer>
+
+© 2026 YogaLife Service Center | Live Healthy • Live Peacefully
+
+</footer>
+
+</body>
+</html>
